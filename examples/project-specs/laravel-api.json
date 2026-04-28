@@ -1,0 +1,30 @@
+{
+  "key": "laravel-api",
+  "name": "Laravel API",
+  "stack": "laravel",
+  "framework": "laravel",
+  "provider": "gitlab",
+  "repository": "acme/laravel-api",
+  "ignore_patterns": [
+    "vendor/**",
+    "bootstrap/cache/**",
+    "storage/**"
+  ],
+  "rules": [
+    "Revisar validaciones de FormRequest y acceso a datos del request",
+    "Detectar riesgos de seguridad en middleware y consultas raw",
+    "Comprobar problemas típicos de Eloquent y N+1 antes de aprobar"
+  ],
+  "checks": [
+    {
+      "name": "http-without-verifying",
+      "needle": "Http::withoutVerifying(",
+      "severity": "high",
+      "message": "Desactivar la verificación TLS en peticiones HTTP requiere revisión explícita.",
+      "suggestion": "Mantén la verificación activa o documenta por qué este entorno lo necesita."
+    }
+  ],
+  "metadata": {
+    "team": "backend-platform"
+  }
+}

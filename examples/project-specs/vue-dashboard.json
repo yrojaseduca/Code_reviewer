@@ -1,0 +1,30 @@
+{
+  "key": "vue-dashboard",
+  "name": "Vue Dashboard",
+  "stack": "vue",
+  "framework": "vue3",
+  "provider": "github",
+  "repository": "acme/vue-dashboard",
+  "ignore_patterns": [
+    "dist/**",
+    "node_modules/**",
+    "coverage/**"
+  ],
+  "rules": [
+    "Revisar XSS y renderizado de HTML sin sanear",
+    "Detectar logs, acceso directo al DOM y mutaciones frágiles",
+    "Comprobar cambios de UI con impacto en estado reactivo"
+  ],
+  "checks": [
+    {
+      "name": "window-location-assign",
+      "needle": "window.location =",
+      "severity": "medium",
+      "message": "Las redirecciones directas del navegador merecen revisión para evitar saltarse el router.",
+      "suggestion": "Usa el router de Vue salvo que la navegación deba salir de la SPA."
+    }
+  ],
+  "metadata": {
+    "team": "frontend-platform"
+  }
+}
